@@ -6,9 +6,8 @@
   <title>Train &amp; Mice</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      background: #0f0f1a;
+      background: #090e1a;
       color: #e8e8f0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       display: flex;
@@ -20,7 +19,6 @@
       user-select: none;
       -webkit-user-select: none;
     }
-
     #game-wrapper {
       display: flex;
       flex-direction: column;
@@ -30,7 +28,6 @@
       max-width: 600px;
       padding: 8px;
     }
-
     #hud {
       display: flex;
       justify-content: space-between;
@@ -38,153 +35,108 @@
       width: 100%;
       padding: 0 4px;
     }
-
     .hud-box {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 10px;
       padding: 6px 16px;
       font-size: 14px;
       letter-spacing: 0.03em;
-      color: #a0a0c0;
+      color: #7070a0;
     }
-
     .hud-box strong {
       color: #f0f0ff;
       font-size: 18px;
       font-variant-numeric: tabular-nums;
     }
-
     #canvas {
       display: block;
       border-radius: 12px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
-      cursor: none;
+      box-shadow: 0 0 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
       touch-action: none;
     }
-
-    /* ---- Overlay screens ---- */
     #overlay {
       position: fixed;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(10, 10, 22, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(6,9,20,0.92);
+      backdrop-filter: blur(8px);
       z-index: 10;
       padding: 16px;
     }
-
     .screen {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       max-width: 340px;
       width: 100%;
       text-align: center;
     }
-
     .screen h1 {
       font-size: clamp(28px, 6vw, 42px);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
     }
-
-    .screen h1 span { color: #ff6b35; }
-
-    .screen p {
-      color: #8888aa;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .screen .tagline {
+    .screen h1 span { color: #d63031; }
+    .tagline {
       font-size: clamp(13px, 3vw, 15px);
-      color: #9090b0;
+      color: #6060a0;
     }
-
-    .diff-group {
-      display: flex;
-      gap: 10px;
-      width: 100%;
+    .diff-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #404068;
+      align-self: flex-start;
+      margin-bottom: -6px;
     }
-
+    .diff-group { display: flex; gap: 10px; width: 100%; }
     .diff-btn {
       flex: 1;
       padding: 12px 6px;
-      border: 2px solid rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.09);
       border-radius: 10px;
-      background: rgba(255,255,255,0.04);
-      color: #c0c0d8;
+      background: rgba(255,255,255,0.03);
+      color: #9090c0;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.15s;
       font-family: inherit;
     }
-
-    .diff-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); color: #fff; }
-
-    .diff-btn.active {
-      background: rgba(255, 107, 53, 0.18);
-      border-color: #ff6b35;
-      color: #ff8f5e;
-    }
-
-    .diff-btn .speed-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 400;
-      color: #6060808;
-      margin-top: 2px;
-      opacity: 0.7;
-    }
-
+    .diff-btn:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18); color: #fff; }
+    .diff-btn.active { background: rgba(214,48,49,0.15); border-color: #d63031; color: #ff6b6b; }
+    .diff-btn .speed-label { display: block; font-size: 10px; font-weight: 400; margin-top: 2px; opacity: 0.55; }
     .play-btn {
       width: 100%;
       padding: 16px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ff6b35, #e84545);
+      background: linear-gradient(135deg, #d63031, #a01e1e);
       color: #fff;
       font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       letter-spacing: 0.02em;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      box-shadow: 0 4px 20px rgba(255,107,53,0.35);
+      transition: transform 0.1s, box-shadow 0.1s;
+      box-shadow: 0 4px 20px rgba(214,48,49,0.35);
     }
-
-    .play-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,107,53,0.5); }
+    .play-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(214,48,49,0.5); }
     .play-btn:active { transform: translateY(0); }
-
     .final-score {
       font-size: clamp(48px, 12vw, 72px);
       font-weight: 900;
-      color: #ff6b35;
+      color: #d63031;
       line-height: 1;
       letter-spacing: -0.04em;
     }
-
-    .score-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #6060808;
-      color: #70709090;
-    }
-
-    .mobile-hint {
-      font-size: 12px;
-      color: #505068;
-      margin-top: -8px;
-    }
-
-    #hidden { display: none; }
+    .score-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #44446a; }
+    .mobile-hint { font-size: 12px; color: #38385a; margin-top: -6px; }
   </style>
 </head>
 <body>
@@ -193,602 +145,506 @@
   <div id="hud">
     <div class="hud-box">Punkte &nbsp;<strong id="score-display">0</strong></div>
     <div class="hud-box">Hoch &nbsp;<strong id="best-display">0</strong></div>
-    <div class="hud-box" id="level-display">Leicht</div>
+    <div class="hud-box" id="level-display">Mittel</div>
   </div>
   <canvas id="canvas"></canvas>
   <div class="mobile-hint" id="swipe-hint">Wische zum Lenken</div>
 </div>
 
-<!-- Start Screen -->
 <div id="overlay">
+  <!-- Start Screen -->
   <div class="screen" id="start-screen">
     <h1>Train <span>&amp;</span> Mice</h1>
     <p class="tagline">Lenke den Zug. Fange die Mäuse. Vermeide dich selbst.</p>
-
-    <div style="width:100%;">
-      <p style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#50506a; margin-bottom:10px;">Schwierigkeitsgrad</p>
-      <div class="diff-group">
-        <button class="diff-btn" data-diff="easy">
-          Leicht
-          <span class="speed-label">200ms / Tick</span>
-        </button>
-        <button class="diff-btn active" data-diff="medium">
-          Mittel
-          <span class="speed-label">130ms / Tick</span>
-        </button>
-        <button class="diff-btn" data-diff="hard">
-          Schwer
-          <span class="speed-label">80ms / Tick</span>
-        </button>
-      </div>
+    <p class="diff-label">Schwierigkeitsgrad</p>
+    <div class="diff-group" id="start-diff">
+      <button class="diff-btn" data-diff="easy">Leicht<span class="speed-label">Langsam</span></button>
+      <button class="diff-btn active" data-diff="medium">Mittel<span class="speed-label">Normal</span></button>
+      <button class="diff-btn" data-diff="hard">Schwer<span class="speed-label">Schnell</span></button>
     </div>
-
     <button class="play-btn" id="start-btn">Spiel starten</button>
     <p class="mobile-hint">Pfeiltasten oder Wischen zum Lenken</p>
   </div>
 
-  <!-- Game Over Screen (hidden initially) -->
+  <!-- Game Over Screen -->
   <div class="screen" id="gameover-screen" style="display:none;">
     <p class="score-label">Endpunktestand</p>
     <div class="final-score" id="final-score">0</div>
-    <p id="gameover-msg" style="color:#8888aa; font-size:15px;"></p>
+    <p id="gameover-msg" style="color:#6060a0; font-size:15px;"></p>
+    <p class="diff-label">Schwierigkeitsgrad</p>
+    <div class="diff-group" id="gameover-diff">
+      <button class="diff-btn" data-diff="easy">Leicht<span class="speed-label">Langsam</span></button>
+      <button class="diff-btn active" data-diff="medium">Mittel<span class="speed-label">Normal</span></button>
+      <button class="diff-btn" data-diff="hard">Schwer<span class="speed-label">Schnell</span></button>
+    </div>
     <button class="play-btn" id="restart-btn">Nochmal spielen</button>
   </div>
 </div>
 
-<canvas id="canvas-offscreen" style="display:none;"></canvas>
-
 <script>
-(function() {
+(function () {
   'use strict';
 
-  // ─── Constants ────────────────────────────────────────────────────────────
-  const CELL = 28;
-  const MIN_CELL = 22;
-  const SPEED_MAP = { easy: 200, medium: 130, hard: 80 };
-  const SPEED_INC_EVERY = 5;
-  const SPEED_INC_AMOUNT = 8; // ms faster per threshold
-  const MIN_SPEED = 50;
-  const SWIPE_THRESHOLD = 30;
+  const SPEED_MAP        = { easy: 200, medium: 130, hard: 80 };
+  const SPEED_INC_EVERY  = 5;
+  const SPEED_INC_AMOUNT = 8;
+  const MIN_SPEED        = 50;
+  const SWIPE_MIN        = 30;
+  const CELL_MAX         = 28;
+  const CELL_MIN         = 20;
 
-  // ─── State ────────────────────────────────────────────────────────────────
   let cols, rows, cellSize;
-  let train = [];        // [{x, y}, ...] head first
-  let dir = { x: 1, y: 0 };
-  let nextDir = { x: 1, y: 0 };
+  let train = [], dir = { x:1,y:0 }, nextDir = { x:1,y:0 };
   let mouse = null;
-  let score = 0;
-  let bestScore = parseInt(localStorage.getItem('train_mice_best') || '0');
-  let difficulty = 'medium';
-  let baseSpeed = SPEED_MAP.medium;
-  let currentSpeed;
-  let gameRunning = false;
-  let gameLoopInterval = null;
-  let animFrameId = null;
-  let miceEaten = 0;
+  let score = 0, miceEaten = 0;
+  let bestScore = parseInt(localStorage.getItem('tmg_best') || '0');
+  let difficulty = 'medium', baseSpeed = SPEED_MAP.medium, currentSpeed;
+  let gameRunning = false, tickTimer = null, rafId = null;
+  let touchX = 0, touchY = 0;
 
-  // ─── Touch tracking ───────────────────────────────────────────────────────
-  let touchStartX = 0, touchStartY = 0;
-
-  // ─── Audio ────────────────────────────────────────────────────────────────
-  let audioCtx = null;
-  function getAudio() {
-    if (!audioCtx) {
-      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
-    }
-    return audioCtx;
+  // ── Audio ──────────────────────────────────────────────────────────────────
+  let actx = null;
+  function audio() {
+    if (!actx) try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+    return actx;
   }
-  function playBeep(freq, duration, type = 'square', vol = 0.12) {
-    const ctx = getAudio();
-    if (!ctx) return;
+  function beep(freq, dur, type='square', vol=0.1) {
+    const a = audio(); if (!a) return;
     try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      gain.gain.setValueAtTime(vol, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-      osc.start(ctx.currentTime);
-      osc.stop(ctx.currentTime + duration);
-    } catch(e) {}
+      const o = a.createOscillator(), g = a.createGain();
+      o.connect(g); g.connect(a.destination);
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, a.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + dur);
+      o.start(a.currentTime); o.stop(a.currentTime + dur);
+    } catch(e){}
   }
-  function playCrunch() {
-    // short ascending arp = eat sound
-    playBeep(440, 0.06, 'square', 0.10);
-    setTimeout(() => playBeep(660, 0.08, 'square', 0.10), 40);
-    setTimeout(() => playBeep(880, 0.10, 'square', 0.09), 90);
-  }
-  function playCrash() {
-    playBeep(220, 0.08, 'sawtooth', 0.15);
-    setTimeout(() => playBeep(110, 0.15, 'sawtooth', 0.12), 60);
-    setTimeout(() => playBeep(80, 0.25, 'sawtooth', 0.08), 140);
-  }
+  function sfxEat()  { beep(440,.06); setTimeout(()=>beep(660,.08),40); setTimeout(()=>beep(880,.1),90); }
+  function sfxDead() { beep(220,.08,'sawtooth',.14); setTimeout(()=>beep(110,.15,'sawtooth',.1),60); setTimeout(()=>beep(70,.25,'sawtooth',.07),140); }
 
-  // ─── Canvas setup ─────────────────────────────────────────────────────────
+  // ── Canvas ─────────────────────────────────────────────────────────────────
   const canvas = document.getElementById('canvas');
-  const ctx2d = canvas.getContext('2d');
+  const cx = canvas.getContext('2d');
 
   function resize() {
-    const wrapper = document.getElementById('game-wrapper');
-    const hudH = document.getElementById('hud').offsetHeight;
+    const hudH  = document.getElementById('hud').offsetHeight;
     const hintH = document.getElementById('swipe-hint').offsetHeight;
-    const gap = 12 * 2 + 8 * 2; // gaps + padding
-    const availW = Math.min(window.innerWidth - 16, 600);
-    const availH = window.innerHeight - hudH - hintH - gap - 24;
-
-    // pick cell size
-    let cs = CELL;
-    while (cs > MIN_CELL) {
-      const c = Math.floor(availW / cs);
-      const r = Math.floor(availH / cs);
-      if (c >= 12 && r >= 12) break;
-      cs--;
-    }
+    const avW = Math.min(window.innerWidth - 16, 600);
+    const avH = window.innerHeight - hudH - hintH - 12*2 - 8*2 - 24;
+    let cs = CELL_MAX;
+    while (cs > CELL_MIN && (Math.floor(avW/cs) < 12 || Math.floor(avH/cs) < 12)) cs--;
     cellSize = cs;
-    cols = Math.floor(availW / cellSize);
-    rows = Math.floor(availH / cellSize);
-    // clamp to reasonable range
-    cols = Math.max(10, Math.min(cols, 28));
-    rows = Math.max(10, Math.min(rows, 22));
-
-    canvas.width = cols * cellSize;
-    canvas.height = rows * cellSize;
-    canvas.style.width = canvas.width + 'px';
+    cols = Math.max(10, Math.min(Math.floor(avW/cs), 28));
+    rows = Math.max(10, Math.min(Math.floor(avH/cs), 22));
+    canvas.width  = cols * cs;
+    canvas.height = rows * cs;
+    canvas.style.width  = canvas.width  + 'px';
     canvas.style.height = canvas.height + 'px';
+  }
 
-    drawBackground();
-    if (!gameRunning) {
-      if (train.length > 0) drawFrame();
+  // ── Draw: Background ───────────────────────────────────────────────────────
+  function drawBg() {
+    const w = canvas.width, h = canvas.height, cs = cellSize;
+    cx.fillStyle = '#090e1a';
+    cx.fillRect(0, 0, w, h);
+
+    // Ballast
+    cx.fillStyle = '#0c1220';
+    for (let r=0; r<rows; r++)
+      for (let c=0; c<cols; c++)
+        cx.fillRect(c*cs+1, r*cs+1, cs-2, cs-2);
+
+    // Sleepers (cross-ties)
+    const th = Math.max(3, Math.floor(cs*0.15));
+    const tm = Math.floor(cs*0.08);
+    cx.fillStyle = '#101828';
+    for (let r=0; r<rows; r++)
+      for (let c=0; c<cols; c++)
+        cx.fillRect(c*cs+tm, r*cs + Math.floor((cs-th)/2), cs-tm*2, th);
+
+    // Rails
+    cx.strokeStyle = '#1c2840';
+    cx.lineWidth = Math.max(1, Math.floor(cs*0.055));
+    const ro = Math.floor(cs*0.27);
+    for (let r=0; r<=rows; r++) {
+      cx.beginPath(); cx.moveTo(0,r*cs-ro); cx.lineTo(w,r*cs-ro); cx.stroke();
+      cx.beginPath(); cx.moveTo(0,r*cs+ro); cx.lineTo(w,r*cs+ro); cx.stroke();
+    }
+    for (let c=0; c<=cols; c++) {
+      cx.beginPath(); cx.moveTo(c*cs-ro,0); cx.lineTo(c*cs-ro,h); cx.stroke();
+      cx.beginPath(); cx.moveTo(c*cs+ro,0); cx.lineTo(c*cs+ro,h); cx.stroke();
     }
   }
 
-  // ─── Drawing helpers ──────────────────────────────────────────────────────
-  const TRACK_BG     = '#0e0e1c';
-  const RAIL_COLOR   = '#1e1e32';
-  const TIE_COLOR    = '#17172a';
-  const LOCO_COLOR   = '#ff5722';
-  const LOCO_SHADOW  = '#c8341a';
-  const WAGON_COLOR  = '#8b3a1e';
-  const WAGON_DARK   = '#6b2a0e';
-  const MOUSE_BODY   = '#d4b896';
-  const MOUSE_EAR    = '#c09070';
-  const MOUSE_DETAIL = '#8b6040';
-  const WINDOW_COLOR = '#ffd54f';
+  // ── Draw: Train helpers ────────────────────────────────────────────────────
+  function rrect(x, y, w, h, r) {
+    r = Math.min(r, w/2, h/2);
+    cx.beginPath();
+    cx.moveTo(x+r, y);
+    cx.lineTo(x+w-r, y); cx.arcTo(x+w,y, x+w,y+r, r);
+    cx.lineTo(x+w, y+h-r); cx.arcTo(x+w,y+h, x+w-r,y+h, r);
+    cx.lineTo(x+r, y+h); cx.arcTo(x,y+h, x,y+h-r, r);
+    cx.lineTo(x, y+r); cx.arcTo(x,y, x+r,y, r);
+    cx.closePath();
+  }
 
-  function drawBackground() {
-    const w = canvas.width, h = canvas.height;
+  // Locomotive — drawn facing RIGHT, centered at origin
+  function drawLoco(cs) {
+    const p = 1, W = cs-p*2, H = cs-p*2;
+    const hw = W/2, hh = H/2;
+    const nose = Math.floor(W*0.28);
+
+    // Body (pentagon: rounded left, tapered right)
+    cx.beginPath();
+    cx.moveTo(-hw+3, -hh);
+    cx.arcTo(-hw,-hh, -hw,-hh+3, 3);
+    cx.lineTo(-hw, hh-3);
+    cx.arcTo(-hw,hh, -hw+3,hh, 3);
+    cx.lineTo(hw-nose, hh);
+    cx.lineTo(hw, hh*0.22);
+    cx.lineTo(hw, -hh*0.22);
+    cx.lineTo(hw-nose, -hh);
+    cx.closePath();
+    cx.fillStyle = '#1e3060';
+    cx.fill();
+
+    // Roof highlight
+    cx.fillStyle = 'rgba(255,255,255,0.06)';
+    cx.beginPath();
+    cx.moveTo(-hw+3, -hh);
+    cx.lineTo(hw-nose, -hh);
+    cx.lineTo(hw, -hh*0.22);
+    cx.lineTo(hw, -hh*0.05);
+    cx.lineTo(hw-nose, -hh+H*0.13);
+    cx.lineTo(-hw, -hh+H*0.13);
+    cx.closePath();
+    cx.fill();
+
+    // Red accent stripe
+    cx.fillStyle = '#d63031';
+    cx.fillRect(-hw, -hh*0.13, W-nose+1, hh*0.26);
+
+    // Windshield
+    const wsW = Math.max(3, W*0.13), wsH = H*0.55;
+    const wsX = hw-nose-wsW-1;
+    cx.fillStyle = 'rgba(120,205,255,0.78)';
+    cx.fillRect(wsX, -wsH/2, wsW, wsH);
+    cx.fillStyle = 'rgba(255,255,255,0.22)';
+    cx.fillRect(wsX, -wsH/2, wsW*0.38, wsH);
+
+    // Nose face (dark)
+    cx.fillStyle = '#121e40';
+    cx.beginPath();
+    cx.moveTo(hw-nose, -hh);
+    cx.lineTo(hw, -hh*0.22);
+    cx.lineTo(hw, hh*0.22);
+    cx.lineTo(hw-nose, hh);
+    cx.closePath();
+    cx.fill();
+
+    // Headlight
+    cx.fillStyle = '#fff8cc';
+    cx.beginPath();
+    cx.arc(hw-nose*0.35, 0, Math.max(1.5, H*0.09), 0, Math.PI*2);
+    cx.fill();
+
+    // Undercarriage
+    cx.fillStyle = 'rgba(0,0,0,0.45)';
+    cx.fillRect(-hw, hh-H*0.18, W-nose+1, H*0.18);
+
+    // Wheels
+    const wR = Math.max(2, H*0.09);
+    cx.fillStyle = '#080c18';
+    cx.beginPath(); cx.arc(-hw+W*0.22, hh, wR, 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc(hw-nose-W*0.04, hh, wR, 0, Math.PI*2); cx.fill();
+  }
+
+  // Wagon — drawn facing RIGHT, centered at origin
+  function drawWagon(cs) {
+    const p = 2, W = cs-p*2, H = cs-p*2;
+    const hw = W/2, hh = H/2;
+
+    // Body
+    cx.fillStyle = '#172450';
+    rrect(-hw, -hh, W, H, 2);
+    cx.fill();
+
+    // Roof highlight
+    cx.fillStyle = 'rgba(255,255,255,0.05)';
+    cx.fillRect(-hw, -hh, W, H*0.10);
+
+    // Red stripe
+    cx.fillStyle = '#d63031';
+    cx.fillRect(-hw, -hh*0.13, W, hh*0.26);
+
+    // Windows (2)
+    const ww = Math.max(3, W*0.22), wh = Math.max(3, H*0.30);
+    const wy = -wh/2 - H*0.07;
+    cx.fillStyle = 'rgba(120,205,255,0.68)';
+    cx.fillRect(-hw+W*0.10, wy, ww, wh);
+    cx.fillRect(hw-W*0.10-ww, wy, ww, wh);
+    cx.fillStyle = 'rgba(255,255,255,0.2)';
+    cx.fillRect(-hw+W*0.10, wy, ww*0.36, wh);
+    cx.fillRect(hw-W*0.10-ww, wy, ww*0.36, wh);
+
+    // Undercarriage
+    cx.fillStyle = 'rgba(0,0,0,0.42)';
+    cx.fillRect(-hw, hh-H*0.18, W, H*0.18);
+
+    // Wheels
+    const wR = Math.max(2, H*0.09);
+    cx.fillStyle = '#080c18';
+    cx.beginPath(); cx.arc(-hw+W*0.25, hh, wR, 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc(hw-W*0.25, hh, wR, 0, Math.PI*2); cx.fill();
+
+    // Couplings
+    cx.fillStyle = '#383858';
+    cx.beginPath(); cx.arc(-hw, 0, Math.max(1.5, H*0.07), 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc( hw, 0, Math.max(1.5, H*0.07), 0, Math.PI*2); cx.fill();
+  }
+
+  function facing(index) {
+    if (index === 0) return dir;
+    const a = train[index-1], b = train[index];
+    return { x: Math.sign(a.x-b.x), y: Math.sign(a.y-b.y) };
+  }
+  function faceAngle(f) {
+    if (f.x===1) return 0;
+    if (f.y===1) return Math.PI/2;
+    if (f.x===-1) return Math.PI;
+    return -Math.PI/2;
+  }
+
+  function drawSegment(seg, isHead, idx) {
     const cs = cellSize;
-
-    // base
-    ctx2d.fillStyle = TRACK_BG;
-    ctx2d.fillRect(0, 0, w, h);
-
-    // cross-ties (horizontal bars in each cell)
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const x = col * cs;
-        const y = row * cs;
-        ctx2d.fillStyle = TIE_COLOR;
-        // tie bar across the cell
-        const tieH = Math.max(3, Math.floor(cs * 0.18));
-        const margin = Math.floor(cs * 0.15);
-        ctx2d.fillRect(x + margin, y + Math.floor(cs / 2) - Math.floor(tieH / 2), cs - margin * 2, tieH);
-      }
-    }
-
-    // rail lines (2 horizontal rails per row, 2 vertical rails per col)
-    ctx2d.strokeStyle = RAIL_COLOR;
-    ctx2d.lineWidth = Math.max(1, Math.floor(cs * 0.07));
-    const railOffH = Math.floor(cs * 0.3);
-    const railOffV = Math.floor(cs * 0.3);
-
-    for (let row = 0; row <= rows; row++) {
-      const y1 = row * cs - railOffH;
-      const y2 = row * cs + railOffH;
-      // top rail of row
-      ctx2d.beginPath();
-      ctx2d.moveTo(0, row * cs - railOffH);
-      ctx2d.lineTo(w, row * cs - railOffH);
-      ctx2d.stroke();
-      // bottom rail of row
-      ctx2d.beginPath();
-      ctx2d.moveTo(0, row * cs + railOffH);
-      ctx2d.lineTo(w, row * cs + railOffH);
-      ctx2d.stroke();
-    }
-    for (let col = 0; col <= cols; col++) {
-      ctx2d.beginPath();
-      ctx2d.moveTo(col * cs - railOffV, 0);
-      ctx2d.lineTo(col * cs - railOffV, h);
-      ctx2d.stroke();
-      ctx2d.beginPath();
-      ctx2d.moveTo(col * cs + railOffV, 0);
-      ctx2d.lineTo(col * cs + railOffV, h);
-      ctx2d.stroke();
-    }
+    cx.save();
+    cx.translate(seg.x*cs + cs/2, seg.y*cs + cs/2);
+    cx.rotate(faceAngle(facing(idx)));
+    if (isHead) drawLoco(cs); else drawWagon(cs);
+    cx.restore();
   }
 
-  function roundRect(cx2d, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
-    cx2d.beginPath();
-    cx2d.moveTo(x + r, y);
-    cx2d.lineTo(x + w - r, y);
-    cx2d.quadraticCurveTo(x + w, y, x + w, y + r);
-    cx2d.lineTo(x + w, y + h - r);
-    cx2d.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    cx2d.lineTo(x + r, y + h);
-    cx2d.quadraticCurveTo(x, y + h, x, y + h - r);
-    cx2d.lineTo(x, y + r);
-    cx2d.quadraticCurveTo(x, y, x + r, y);
-    cx2d.closePath();
-  }
-
-  function drawSegment(seg, isHead, index) {
-    const cs = cellSize;
-    const x = seg.x * cs;
-    const y = seg.y * cs;
-    const pad = Math.floor(cs * 0.1);
-    const r = Math.floor(cs * 0.28);
-
-    if (isHead) {
-      // Locomotive body
-      ctx2d.fillStyle = LOCO_COLOR;
-      roundRect(ctx2d, x + pad, y + pad, cs - pad * 2, cs - pad * 2, r);
-      ctx2d.fill();
-
-      // Inner shadow / depth
-      ctx2d.fillStyle = LOCO_SHADOW;
-      roundRect(ctx2d, x + pad + 2, y + pad + 2, cs - pad * 2 - 4, Math.floor((cs - pad * 2) * 0.45), Math.floor(r * 0.6));
-      ctx2d.fill();
-
-      // Headlight window
-      const wSize = Math.max(4, Math.floor(cs * 0.18));
-      const wX = x + cs / 2 - wSize / 2;
-      const wY = y + pad + Math.floor(cs * 0.12);
-      ctx2d.fillStyle = WINDOW_COLOR;
-      roundRect(ctx2d, wX, wY, wSize, wSize, 2);
-      ctx2d.fill();
-
-      // Smokestack dot
-      ctx2d.fillStyle = '#222';
-      ctx2d.beginPath();
-      ctx2d.arc(x + cs / 2, y + pad + Math.floor(cs * 0.72), Math.max(2, Math.floor(cs * 0.08)), 0, Math.PI * 2);
-      ctx2d.fill();
-
-    } else {
-      // Wagon
-      const alt = index % 2 === 0;
-      ctx2d.fillStyle = alt ? WAGON_COLOR : WAGON_DARK;
-      roundRect(ctx2d, x + pad + 1, y + pad + 1, cs - (pad + 1) * 2, cs - (pad + 1) * 2, Math.floor(r * 0.7));
-      ctx2d.fill();
-
-      // Wagon window
-      const wW = Math.max(3, Math.floor(cs * 0.28));
-      const wH = Math.max(3, Math.floor(cs * 0.18));
-      ctx2d.fillStyle = 'rgba(255,213,79,0.5)';
-      roundRect(ctx2d, x + cs / 2 - wW / 2, y + cs / 2 - wH / 2, wW, wH, 2);
-      ctx2d.fill();
-    }
-  }
-
+  // ── Draw: Mouse ─────────────────────────────────────────────────────────────
   function drawMouse(m) {
     if (!m) return;
     const cs = cellSize;
-    const cx = m.x * cs + cs / 2;
-    const cy = m.y * cs + cs / 2;
-    const bodyR = Math.floor(cs * 0.28);
-    const earR = Math.max(3, Math.floor(cs * 0.14));
+    const ox = m.x*cs + cs/2, oy = m.y*cs + cs/2;
+    const br = Math.floor(cs*0.26), er = Math.max(3, Math.floor(cs*0.13));
 
-    // Subtle glow
-    const grd = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, bodyR * 1.8);
-    grd.addColorStop(0, 'rgba(212,184,150,0.18)');
-    grd.addColorStop(1, 'rgba(212,184,150,0)');
-    ctx2d.fillStyle = grd;
-    ctx2d.beginPath();
-    ctx2d.arc(cx, cy, bodyR * 1.8, 0, Math.PI * 2);
-    ctx2d.fill();
+    // glow
+    const g = cx.createRadialGradient(ox,oy,0,ox,oy,br*2);
+    g.addColorStop(0,'rgba(212,184,150,0.15)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(ox,oy,br*2,0,Math.PI*2); cx.fill();
 
-    // Ears (behind body)
-    ctx2d.fillStyle = MOUSE_EAR;
-    ctx2d.beginPath();
-    ctx2d.arc(cx - bodyR * 0.6, cy - bodyR * 0.8, earR, 0, Math.PI * 2);
-    ctx2d.fill();
-    ctx2d.beginPath();
-    ctx2d.arc(cx + bodyR * 0.6, cy - bodyR * 0.8, earR, 0, Math.PI * 2);
-    ctx2d.fill();
-    // inner ear
-    ctx2d.fillStyle = '#b07858';
-    ctx2d.beginPath();
-    ctx2d.arc(cx - bodyR * 0.6, cy - bodyR * 0.8, earR * 0.55, 0, Math.PI * 2);
-    ctx2d.fill();
-    ctx2d.beginPath();
-    ctx2d.arc(cx + bodyR * 0.6, cy - bodyR * 0.8, earR * 0.55, 0, Math.PI * 2);
-    ctx2d.fill();
+    // ears
+    cx.fillStyle = '#c09070';
+    cx.beginPath(); cx.arc(ox-br*0.6, oy-br*0.8, er, 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc(ox+br*0.6, oy-br*0.8, er, 0, Math.PI*2); cx.fill();
+    cx.fillStyle = '#a87050';
+    cx.beginPath(); cx.arc(ox-br*0.6, oy-br*0.8, er*0.52, 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc(ox+br*0.6, oy-br*0.8, er*0.52, 0, Math.PI*2); cx.fill();
 
-    // Body
-    ctx2d.fillStyle = MOUSE_BODY;
-    ctx2d.beginPath();
-    ctx2d.arc(cx, cy, bodyR, 0, Math.PI * 2);
-    ctx2d.fill();
+    // body
+    cx.fillStyle = '#d4b896';
+    cx.beginPath(); cx.arc(ox,oy,br,0,Math.PI*2); cx.fill();
 
-    // Eyes
-    const eyeR = Math.max(1.5, cs * 0.05);
-    ctx2d.fillStyle = '#2a1a0a';
-    ctx2d.beginPath();
-    ctx2d.arc(cx - bodyR * 0.38, cy - bodyR * 0.2, eyeR, 0, Math.PI * 2);
-    ctx2d.fill();
-    ctx2d.beginPath();
-    ctx2d.arc(cx + bodyR * 0.38, cy - bodyR * 0.2, eyeR, 0, Math.PI * 2);
-    ctx2d.fill();
-    // eye shine
-    ctx2d.fillStyle = 'rgba(255,255,255,0.6)';
-    ctx2d.beginPath();
-    ctx2d.arc(cx - bodyR * 0.33, cy - bodyR * 0.26, eyeR * 0.5, 0, Math.PI * 2);
-    ctx2d.fill();
-    ctx2d.beginPath();
-    ctx2d.arc(cx + bodyR * 0.43, cy - bodyR * 0.26, eyeR * 0.5, 0, Math.PI * 2);
-    ctx2d.fill();
+    // eyes
+    const er2 = Math.max(1.5, cs*0.05);
+    cx.fillStyle = '#2a1a0a';
+    cx.beginPath(); cx.arc(ox-br*0.38, oy-br*0.2, er2, 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc(ox+br*0.38, oy-br*0.2, er2, 0, Math.PI*2); cx.fill();
+    cx.fillStyle = 'rgba(255,255,255,0.6)';
+    cx.beginPath(); cx.arc(ox-br*0.32, oy-br*0.27, er2*0.5, 0, Math.PI*2); cx.fill();
+    cx.beginPath(); cx.arc(ox+br*0.44, oy-br*0.27, er2*0.5, 0, Math.PI*2); cx.fill();
 
-    // Nose
-    ctx2d.fillStyle = '#c06050';
-    ctx2d.beginPath();
-    ctx2d.arc(cx, cy + bodyR * 0.2, eyeR * 0.9, 0, Math.PI * 2);
-    ctx2d.fill();
+    // nose
+    cx.fillStyle = '#c06050';
+    cx.beginPath(); cx.arc(ox, oy+br*0.2, er2*0.85, 0, Math.PI*2); cx.fill();
 
-    // Tail (bezier curve from bottom)
-    ctx2d.strokeStyle = MOUSE_DETAIL;
-    ctx2d.lineWidth = Math.max(1, cs * 0.04);
-    ctx2d.lineCap = 'round';
-    ctx2d.beginPath();
-    ctx2d.moveTo(cx, cy + bodyR * 0.85);
-    ctx2d.bezierCurveTo(cx + bodyR * 0.5, cy + bodyR * 1.4, cx + bodyR * 1.2, cy + bodyR * 0.8, cx + bodyR * 1.4, cy + bodyR * 1.6);
-    ctx2d.stroke();
+    // tail
+    cx.strokeStyle = '#8b6040'; cx.lineWidth = Math.max(1,cs*0.04); cx.lineCap = 'round';
+    cx.beginPath();
+    cx.moveTo(ox, oy+br*0.85);
+    cx.bezierCurveTo(ox+br*0.5, oy+br*1.4, ox+br*1.2, oy+br*0.8, ox+br*1.4, oy+br*1.6);
+    cx.stroke();
   }
 
   function drawFrame() {
-    drawBackground();
-    // draw train (back to front so head is on top)
-    for (let i = train.length - 1; i >= 0; i--) {
-      drawSegment(train[i], i === 0, i);
-    }
+    drawBg();
+    for (let i = train.length-1; i >= 0; i--) drawSegment(train[i], i===0, i);
     drawMouse(mouse);
   }
 
-  // ─── Game logic ───────────────────────────────────────────────────────────
+  // ── Render loop (60 fps via rAF) ───────────────────────────────────────────
+  function startRenderLoop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    (function loop() { drawFrame(); rafId = requestAnimationFrame(loop); })();
+  }
+  function stopRenderLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  // ── Game logic ─────────────────────────────────────────────────────────────
   function spawnMouse() {
-    let pos;
-    const occupied = new Set(train.map(s => s.x + ',' + s.y));
-    let attempts = 0;
-    do {
-      pos = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-      attempts++;
-    } while (occupied.has(pos.x + ',' + pos.y) && attempts < 200);
-    mouse = pos;
+    const occ = new Set(train.map(s => s.x+','+s.y));
+    let p, n=0;
+    do { p = { x: Math.floor(Math.random()*cols), y: Math.floor(Math.random()*rows) }; }
+    while (occ.has(p.x+','+p.y) && ++n < 200);
+    mouse = p;
   }
 
   function initGame() {
-    score = 0;
-    miceEaten = 0;
-    currentSpeed = baseSpeed;
-
-    // Start train in center, length 3, moving right
-    const startX = Math.floor(cols / 2);
-    const startY = Math.floor(rows / 2);
-    train = [
-      { x: startX,     y: startY },
-      { x: startX - 1, y: startY },
-      { x: startX - 2, y: startY },
-    ];
-    dir = { x: 1, y: 0 };
-    nextDir = { x: 1, y: 0 };
-
-    spawnMouse();
-    updateHUD();
+    score = 0; miceEaten = 0; currentSpeed = baseSpeed;
+    const sx = Math.floor(cols/2), sy = Math.floor(rows/2);
+    train = [{x:sx,y:sy},{x:sx-1,y:sy},{x:sx-2,y:sy}];
+    dir = {x:1,y:0}; nextDir = {x:1,y:0};
+    spawnMouse(); updateHUD();
   }
 
   function updateHUD() {
     document.getElementById('score-display').textContent = score;
-    document.getElementById('best-display').textContent = bestScore;
+    document.getElementById('best-display').textContent  = bestScore;
     document.getElementById('level-display').textContent =
-      difficulty === 'easy' ? 'Leicht' : difficulty === 'medium' ? 'Mittel' : 'Schwer';
+      difficulty==='easy' ? 'Leicht' : difficulty==='medium' ? 'Mittel' : 'Schwer';
   }
 
   function tick() {
     dir = nextDir;
-    const head = train[0];
-    const newHead = { x: head.x + dir.x, y: head.y + dir.y };
+    const h = train[0];
+    const nh = { x: h.x+dir.x, y: h.y+dir.y };
 
-    // Wall collision
-    if (newHead.x < 0 || newHead.x >= cols || newHead.y < 0 || newHead.y >= rows) {
-      endGame(); return;
-    }
-    // Self collision (all but last tail, which will move away)
-    for (let i = 0; i < train.length - 1; i++) {
-      if (train[i].x === newHead.x && train[i].y === newHead.y) {
-        endGame(); return;
-      }
-    }
+    if (nh.x<0||nh.x>=cols||nh.y<0||nh.y>=rows) { endGame(); return; }
+    for (let i=0; i<train.length-1; i++)
+      if (train[i].x===nh.x && train[i].y===nh.y) { endGame(); return; }
 
-    train.unshift(newHead);
-
-    // Eat mouse?
-    if (mouse && newHead.x === mouse.x && newHead.y === mouse.y) {
-      score++;
-      miceEaten++;
-      playCrunch();
-      spawnMouse();
-      // speed up every N mice
+    train.unshift(nh);
+    if (mouse && nh.x===mouse.x && nh.y===mouse.y) {
+      score++; miceEaten++; sfxEat(); spawnMouse();
       if (miceEaten % SPEED_INC_EVERY === 0) {
         currentSpeed = Math.max(MIN_SPEED, currentSpeed - SPEED_INC_AMOUNT);
-        restartInterval();
+        restartTick();
       }
-      if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem('train_mice_best', bestScore);
-      }
+      if (score > bestScore) { bestScore = score; localStorage.setItem('tmg_best', bestScore); }
       updateHUD();
-      // don't pop tail → train grows
     } else {
       train.pop();
     }
   }
 
-  function gameLoop() {
-    tick();
-    drawFrame();
-  }
-
-  function restartInterval() {
-    if (gameLoopInterval) clearInterval(gameLoopInterval);
-    gameLoopInterval = setInterval(gameLoop, currentSpeed);
+  function restartTick() {
+    if (tickTimer) clearInterval(tickTimer);
+    tickTimer = setInterval(tick, currentSpeed);
   }
 
   function startGame() {
-    // Resume audio context on first interaction
-    const ac = getAudio();
-    if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
-
+    const a = audio(); if (a?.state==='suspended') a.resume().catch(()=>{});
+    resize();
     initGame();
     gameRunning = true;
-    drawFrame();
-    restartInterval();
-
+    restartTick();
     document.getElementById('overlay').style.display = 'none';
+    startRenderLoop();
   }
 
   function endGame() {
     gameRunning = false;
-    clearInterval(gameLoopInterval);
-    gameLoopInterval = null;
+    clearInterval(tickTimer); tickTimer = null;
+    stopRenderLoop();
+    sfxDead();
 
-    playCrash();
-
-    // Flash the canvas
-    let flashes = 0;
-    const flashInterval = setInterval(() => {
-      ctx2d.fillStyle = flashes % 2 === 0 ? 'rgba(255,60,60,0.25)' : 'rgba(0,0,0,0)';
-      ctx2d.fillRect(0, 0, canvas.width, canvas.height);
-      flashes++;
-      if (flashes >= 6) {
-        clearInterval(flashInterval);
-        showGameOver();
-      }
+    let f = 0;
+    const fi = setInterval(() => {
+      drawFrame();
+      if (f%2===0) { cx.fillStyle='rgba(214,48,49,0.22)'; cx.fillRect(0,0,canvas.width,canvas.height); }
+      if (++f >= 6) { clearInterval(fi); showGameOver(); }
     }, 80);
   }
 
+  function syncDiff(groupId) {
+    document.querySelectorAll('#'+groupId+' .diff-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.diff === difficulty));
+  }
+
   function showGameOver() {
-    const ol = document.getElementById('overlay');
-    ol.style.display = 'flex';
+    syncDiff('gameover-diff');
+    document.getElementById('overlay').style.display = 'flex';
     document.getElementById('start-screen').style.display = 'none';
     document.getElementById('gameover-screen').style.display = 'flex';
     document.getElementById('final-score').textContent = score;
-
-    let msg = '';
-    if (score === 0) msg = 'Nächstes Mal klappt es bestimmt!';
-    else if (score < 5) msg = 'Gut angefangen! Weiter so.';
-    else if (score < 10) msg = 'Nicht schlecht, du wirst besser!';
-    else if (score < 20) msg = 'Toller Zug! Du kennst die Schienen.';
-    else msg = 'Meistermachinist! Beeindruckend!';
-    document.getElementById('gameover-msg').textContent = msg;
+    const msgs = [
+      'Nächstes Mal klappt es bestimmt!',
+      'Gut angefangen! Weiter so.',
+      'Nicht schlecht, du wirst besser!',
+      'Toller Zug! Du kennst die Schienen.',
+      'Meistermachinist! Beeindruckend!'
+    ];
+    document.getElementById('gameover-msg').textContent =
+      msgs[score===0?0:score<5?1:score<10?2:score<20?3:4];
   }
 
-  // ─── Input handling ───────────────────────────────────────────────────────
-  const KEY_MAP = {
-    ArrowUp:    { x: 0, y: -1 },
-    ArrowDown:  { x: 0, y:  1 },
-    ArrowLeft:  { x: -1, y: 0 },
-    ArrowRight: { x:  1, y: 0 },
-    w: { x: 0, y: -1 }, W: { x: 0, y: -1 },
-    s: { x: 0, y:  1 }, S: { x: 0, y:  1 },
-    a: { x: -1, y: 0 }, A: { x: -1, y: 0 },
-    d: { x:  1, y: 0 }, D: { x:  1, y: 0 },
+  // ── Input ──────────────────────────────────────────────────────────────────
+  const KEYS = {
+    ArrowUp:{x:0,y:-1}, ArrowDown:{x:0,y:1}, ArrowLeft:{x:-1,y:0}, ArrowRight:{x:1,y:0},
+    w:{x:0,y:-1},W:{x:0,y:-1},s:{x:0,y:1},S:{x:0,y:1},
+    a:{x:-1,y:0},A:{x:-1,y:0},d:{x:1,y:0},D:{x:1,y:0}
   };
-
-  document.addEventListener('keydown', (e) => {
-    const d = KEY_MAP[e.key];
-    if (d) {
-      e.preventDefault();
-      // Cannot reverse direction
-      if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d;
-    }
+  document.addEventListener('keydown', e => {
+    const d = KEYS[e.key];
+    if (d) { e.preventDefault(); if (d.x!==-dir.x||d.y!==-dir.y) nextDir = d; }
   });
-
-  // Touch / swipe
-  canvas.addEventListener('touchstart', (e) => {
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault(); touchX=e.touches[0].clientX; touchY=e.touches[0].clientY;
+  }, {passive:false});
+  canvas.addEventListener('touchend', e => {
     e.preventDefault();
-    const t = e.touches[0];
-    touchStartX = t.clientX;
-    touchStartY = t.clientY;
-  }, { passive: false });
+    const dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
+    if (Math.abs(dx)<SWIPE_MIN && Math.abs(dy)<SWIPE_MIN) return;
+    const d = Math.abs(dx)>Math.abs(dy)
+      ? (dx>0?{x:1,y:0}:{x:-1,y:0})
+      : (dy>0?{x:0,y:1}:{x:0,y:-1});
+    if (d.x!==-dir.x||d.y!==-dir.y) nextDir = d;
+  }, {passive:false});
 
-  canvas.addEventListener('touchend', (e) => {
-    e.preventDefault();
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touchStartX;
-    const dy = t.clientY - touchStartY;
-    if (Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) return;
-    let d;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      d = dx > 0 ? { x: 1, y: 0 } : { x: -1, y: 0 };
-    } else {
-      d = dy > 0 ? { x: 0, y: 1 } : { x: 0, y: -1 };
-    }
-    if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d;
-  }, { passive: false });
-
-  // ─── Difficulty UI ────────────────────────────────────────────────────────
-  document.querySelectorAll('.diff-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      difficulty = btn.dataset.diff;
-      baseSpeed = SPEED_MAP[difficulty];
+  // ── Difficulty buttons ─────────────────────────────────────────────────────
+  function bindDiff(groupId) {
+    document.querySelectorAll('#'+groupId+' .diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        difficulty = btn.dataset.diff;
+        baseSpeed  = SPEED_MAP[difficulty];
+        syncDiff('start-diff');
+        syncDiff('gameover-diff');
+      });
     });
-  });
+  }
+  bindDiff('start-diff');
+  bindDiff('gameover-diff');
 
   document.getElementById('start-btn').addEventListener('click', startGame);
-  document.getElementById('restart-btn').addEventListener('click', () => {
-    document.getElementById('gameover-screen').style.display = 'none';
-    document.getElementById('start-screen').style.display = 'flex';
-    startGame();
-  });
+  document.getElementById('restart-btn').addEventListener('click', startGame);
 
-  // ─── Resize ───────────────────────────────────────────────────────────────
-  let resizeTimer;
+  // ── Resize ─────────────────────────────────────────────────────────────────
+  let resizeT;
   window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const wasRunning = gameRunning;
-      if (wasRunning) {
-        clearInterval(gameLoopInterval);
-        gameLoopInterval = null;
-      }
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => {
+      const was = gameRunning;
+      if (was) { clearInterval(tickTimer); tickTimer=null; }
       resize();
-      if (wasRunning) {
-        // Re-clamp train positions after resize
-        train = train.filter(s => s.x < cols && s.y < rows);
-        if (train.length === 0) {
-          endGame();
-          return;
-        }
-        if (mouse && (mouse.x >= cols || mouse.y >= rows)) spawnMouse();
-        restartInterval();
+      if (was) {
+        train = train.filter(s => s.x<cols && s.y<rows);
+        if (!train.length) { endGame(); return; }
+        if (mouse&&(mouse.x>=cols||mouse.y>=rows)) spawnMouse();
+        restartTick();
       }
     }, 150);
   });
 
-  // ─── Init ─────────────────────────────────────────────────────────────────
-  // Show/hide swipe hint based on pointer type
-  const swipeHint = document.getElementById('swipe-hint');
-  if (window.matchMedia('(pointer: fine)').matches) {
-    swipeHint.style.display = 'none';
-  }
-
+  // ── Init ───────────────────────────────────────────────────────────────────
+  if (window.matchMedia('(pointer:fine)').matches)
+    document.getElementById('swipe-hint').style.display = 'none';
   updateHUD();
   resize();
-  drawBackground();
+  drawBg();
 
 })();
 </script>
